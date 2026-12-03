@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Iniciar sesión{% endblock %}
+{% block body_class %}page-login{% endblock %}
+
+{% block public %}
+<div class="login-layout">
+  <section class="login-hero" aria-hidden="true">
+    <div class="hero-inner">
+      <div class="brand brand-light">{{ logo(34) }}<span>StockPilot</span></div>
+      <h1>Inventario bajo control,<br>calidad verificada.</h1>
+      <p>Gestión de inventario con persistencia en SQLite y una suite de pruebas automatizadas con Selenium WebDriver.</p>
+      <ul class="hero-points">
+        <li>CRUD completo de productos</li>
+        <li>Búsqueda por nombre, SKU o categoría</li>
+        <li>15 pruebas E2E trazadas a Jira</li>
+      </ul>
+    </div>
+    <small class="hero-foot">ITLA · {{ STUDENT_NAME }} · {{ STUDENT_ID }}</small>
+  </section>
+
+  <section class="login-panel">
+    <div class="login-card">
+      <div class="brand brand-compact">{{ logo(30) }}<span>StockPilot</span></div>
+      <h2 data-testid="login-title">Iniciar sesión</h2>
+      <p class="muted">Ingresa tus credenciales para acceder al inventario.</p>
+
+      {% include "_flashes.html" %}
+
+      {% if error %}
+      <div class="alert alert-error" role="alert" data-testid="login-error">
+        <span class="alert-icon" aria-hidden="true">!</span>
+        <span class="alert-text" data-testid="login-error-message">{{ error }}</span>
+      </div>
+      {% endif %}
+
+      <form method="post" class="form" novalidate data-testid="login-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="field">
+          <label for="username">Usuario</label>
+          <input id="username" name="username" type="text" autocomplete="username"
+                 value="{{ username }}" placeholder="Ingresa tu usuario" data-testid="username-input" autofocus>
+        </div>
+        <div class="field">
+          <label for="password">Contraseña</label>
+          <div class="input-with-action">
+            <input id="password" name="password" type="password" autocomplete="current-password"
+                   placeholder="Ingresa tu contraseña" data-testid="password-input">
+            <button type="button" class="input-action" data-toggle-password="password"
+                    aria-label="Mostrar contraseña" data-testid="toggle-password">Mostrar</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" data-testid="login-button">Entrar</button>
+      </form>
+
+      <div class="demo-box" data-testid="demo-credentials">
+        <strong>Credenciales de demostración</strong>
+        <dl>
+          <dt>Usuario</dt><dd><code>admin</code></dd>
+          <dt>Contraseña</dt><dd><code>Admin123!</code></dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

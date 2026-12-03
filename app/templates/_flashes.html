@@ -1,0 +1,15 @@
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div class="flashes" data-testid="flash-container">
+    {% for category, message in messages %}
+      <div class="alert alert-{{ 'success' if category == 'success' else 'error' }}"
+           role="{{ 'status' if category == 'success' else 'alert' }}"
+           data-testid="flash-{{ 'success' if category == 'success' else 'error' }}">
+        <span class="alert-icon" aria-hidden="true">{{ '✓' if category == 'success' else '!' }}</span>
+        <span class="alert-text" data-testid="flash-message">{{ message }}</span>
+        <button type="button" class="alert-close" aria-label="Cerrar mensaje" data-dismiss="alert">×</button>
+      </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+{% endwith %}

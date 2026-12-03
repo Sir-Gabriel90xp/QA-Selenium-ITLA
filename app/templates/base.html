@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ APP_NAME }}{% endblock %} · {{ APP_NAME }}</title>
+  <link rel="icon" href="{{ url_for('static', filename='img/logo.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+{% macro logo(size=28) -%}
+  <svg class="logo-mark" width="{{ size }}" height="{{ size }}" viewBox="0 0 32 32" aria-hidden="true">
+    <rect width="32" height="32" rx="8" fill="currentColor"/>
+    <path d="M8 17.5 23.5 9l-4.2 15-4.1-5.2L8 17.5Z" fill="#fff"/>
+    <path d="m15.2 18.8 8.3-9.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+  </svg>
+{%- endmacro %}
+
+{% block shell %}
+{% if g.user %}
+<div class="app-shell">
+  <aside class="sidebar" data-testid="sidebar">
+    <a class="brand" href="{{ url_for('products.dashboard') }}" data-testid="brand-link">
+      {{ logo() }}<span>StockPilot</span>
+    </a>
+    <nav class="nav">
+      <a class="nav-link {% if request.endpoint == 'products.dashboard' %}active{% endif %}"
+         href="{{ url_for('products.dashboard') }}" data-testid="nav-dashboard">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h7V4H4v9Zm0 7h7v-5H4v5Zm9 0h7v-9h-7v9Zm0-16v5h7V4h-7Z"/></svg>
+        Dashboard
+      </a>
+      <a class="nav-link {% if request.endpoint == 'products.create_product' %}active{% endif %}"
+         href="{{ url_for('products.create_product') }}" data-testid="nav-new-product">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6V5Z"/></svg>
+        Nuevo producto
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-chip" data-testid="current-user">
+        <span class="avatar">{{ g.user['full_name'][:1] }}</span>
+        <span class="user-meta">
+          <strong>{{ g.user['full_name'] }}</strong>
+          <small>@{{ g.user['username'] }}</small>
+        </span>
+      </div>
+      <form method="post" action="{{ url_for('auth.logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-ghost btn-block" data-testid="logout-button">Cerrar sesión</button>
+      </form>
+    </div>
+  </aside>
+
+  <main class="main">
+    {% include "_flashes.html" %}
+    {% block content %}{% endblock %}
+    <footer class="footer">
+      StockPilot · Proyecto académico ITLA · {{ STUDENT_NAME }} · Matrícula {{ STUDENT_ID }}
+    </footer>
+  </main>
+</div>
+{% else %}
+  {% block public %}{% endblock %}
+{% endif %}
+{% endblock %}
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
