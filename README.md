@@ -5,7 +5,7 @@ Proyecto académico individual – **Instituto Tecnológico de las Américas (IT
 | | |
 |---|---|
 | **Estudiante** | Daury Gabriel Robles Mejía |
-| **Matrícula** | 2023-2025 |
+| **Matrícula** | 2025-2023 |
 | **Repositorio** | https://github.com/Sir-Gabriel90xp/QA-Selenium-ITLA |
 | **Tablero Jira** | https://gabriel90xp.atlassian.net/jira/software/projects/QA/boards/34 |
 
@@ -269,4 +269,4 @@ Cada prueba se marca con `@pytest.mark.jira("QA-n", tc="TC-nn", scenario="...")`
 
 ---
 
-Proyecto académico – ITLA · Daury Gabriel Robles Mejía · Matrícula 2023-2025
+Proyecto académico – ITLA · Daury Gabriel Robles Mejía · Matrícula 2025-2023

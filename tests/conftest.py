@@ -75,7 +75,7 @@ def pytest_configure(config):
         {
             "Proyecto": "StockPilot – Inventory Management & QA Automation",
             "Estudiante": "Daury Gabriel Robles Mejía",
-            "Matrícula": "2023-2025",
+            "Matrícula": "2025-2023",
             "Institución": "Instituto Tecnológico de las Américas (ITLA)",
             "Tablero Jira": JIRA_BOARD_URL,
             "Navegador": "Google Chrome (" + ("headless" if config.getoption("--headless") else "visible") + ")",
@@ -100,7 +100,7 @@ def pytest_html_report_title(report):
 
 def pytest_html_results_summary(prefix, summary, postfix):
     prefix.append(
-        "<p><strong>Proyecto académico ITLA</strong> · Daury Gabriel Robles Mejía · Matrícula 2023-2025<br>"
+        "<p><strong>Proyecto académico ITLA</strong> · Daury Gabriel Robles Mejía · Matrícula 2025-2023<br>"
         f"Historias de usuario: QA-1 Login · QA-2 Crear · QA-3 Consultar · QA-4 Actualizar · QA-5 Eliminar "
         f"(<a href='{JIRA_BOARD_URL}' target='_blank'>tablero Jira</a>)<br>"
         "Cada prueba adjunta la captura real tomada por Selenium al finalizar el escenario "

@@ -53,7 +53,7 @@ def create_app(test_config: dict | None = None) -> Flask:
         return {
             "APP_NAME": "StockPilot",
             "STUDENT_NAME": "Daury Gabriel Robles Mejía",
-            "STUDENT_ID": "2023-2025",
+            "STUDENT_ID": "2025-2023",
         }
 
     error_titles = {
